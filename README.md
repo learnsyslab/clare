@@ -34,7 +34,7 @@ This codebase is built on top of two open-source frameworks from Hugging Face:
 We provide pre-trained model checkpoints and LIBERO datasets on 🤗 Hugging Face: **[huggingface.co/continuallearning](https://huggingface.co/continuallearning)**
 
 Available resources:
-- **`dit_flow_mt_libero_90_pretrain_new`**: Base VLA checkpoint pretrained on LIBERO-90 as described in the paper
+- **[`dit_flow_mt_libero_90_pretrain`](https://huggingface.co/continuallearning/dit_flow_mt_libero_90_pretrain)**: Base VLA checkpoint pretrained on LIBERO-90 as described in the paper
 - **`libero_10_image_task_0` to `libero_10_image_task_9`**: LIBERO-10 benchmark datasets (Goal, Spatial, Object also available)
 
 ## Installation
@@ -144,7 +144,7 @@ python ./lerobot_lsy/src/lerobot/scripts/clare.py \
     --job_name=clare_libero_10_task_0 \
     --output_dir=./outputs/libero_10/clare/dit_flow_mt_cl_seed_42_libero_10_task_0 \
     --dataset.repo_id=continuallearning/libero_10_image_task_0 \
-    --policy.path=./outputs/dit_flow_mt_libero_90_pretrain_new \
+    --policy.path=continuallearning/dit_flow_mt_libero_90_pretrain \
     --policy.push_to_hub=false \
     --batch_size=32 \
     --num_workers=16 \
@@ -180,16 +180,16 @@ To run a full continual learning experiment, use the provided bash scripts. Set 
 
 ```bash
 # LIBERO-10 (10 tasks)
-bash bash/clare/dit_dec_libero_10.sh
+bash bash/clare/clare_libero_10.sh
 
 # LIBERO-Goal (10 tasks)
-bash bash/clare/dit_dec_libero_goal.sh
+bash bash/clare/clare_libero_goal.sh
 
 # LIBERO-Spatial (10 tasks)
-bash bash/clare/dit_dec_libero_spatial.sh
+bash bash/clare/clare_libero_spatial.sh
 
 # LIBERO-40 (4 suites × 10 tasks)
-bash bash/clare/dit_dec_libero_40_10_goal_spatial_object.sh
+bash bash/clare/clare_libero_40_10_goal_spatial_object.sh
 ```
 
 Each script runs the full task sequence sequentially, passing the previous stage's adapter checkpoint to the next stage.

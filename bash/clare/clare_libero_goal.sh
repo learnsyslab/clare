@@ -2,7 +2,7 @@ export MUJOCO_GL=egl;
 export CUDA_VISIBLE_DEVICES=0;
 export MUJOCO_EGL_DEVICE_ID=0;
 SEED=${1:-42};
-PRETRAIN_PATH=${PRETRAIN_PATH:-./outputs/dit_flow_mt_libero_90_pretrain_new};
+PRETRAIN_PATH=${PRETRAIN_PATH:-continuallearning/dit_flow_mt_libero_90_pretrain};
 
 DATASET_ROOT=continuallearning;
 CHECKPOINT_ROOT=./outputs;

@@ -11,7 +11,7 @@ LOG_STEPS=100;
 N_EVAL=10;
 BS_EVAL=10;
 
-PRETRAIN_PATH=${PRETRAIN_PATH:-./outputs/dit_flow_mt_libero_90_pretrain_new};
+PRETRAIN_PATH=${PRETRAIN_PATH:-continuallearning/dit_flow_mt_libero_90_pretrain};
 
 python ./lerobot_lsy/src/lerobot/scripts/clare.py \
     --seed=$SEED \
